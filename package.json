@@ -18,5 +18,8 @@
   "bugs": {
     "url": "https://github.com/shutingcasey/fragments/issues"
   },
-  "homepage": "https://github.com/shutingcasey/fragments#readme"
+  "homepage": "https://github.com/shutingcasey/fragments#readme",
+  "devDependencies": {
+    "prettier": "3.7.4"
+  }
 }
