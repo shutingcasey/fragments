@@ -1,6 +1,6 @@
 // src/app.js
 
-const express = require('express');
+// const express = require('express');
 const cors = require('cors');
 const helmet = require('helmet');
 
@@ -11,7 +11,7 @@ const authenticate = require('./auth');
 
 // author and version from our package.json file
 // TODO: make sure you have updated your name in the `author` section -> Finish
-const { author, version } = require('../package.json');
+// const { author, version } = require('../package.json');
 
 const logger = require('./logger');
 const pino = require('pino-http')({
