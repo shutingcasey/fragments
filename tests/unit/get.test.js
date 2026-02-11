@@ -22,5 +22,5 @@ describe('GET /v1/fragments', () => {
     expect(Array.isArray(res.body.fragments)).toBe(true);
   });
 
-  // TODO: we'll need to add tests to check the contents of the fragments array later
+  // We'll need to add tests to check the contents of the fragments array later
 });
