@@ -25,7 +25,9 @@ module.exports = async (req, res) => {
     ({ type } = contentType.parse(req));
   } catch (err) {
     logger.warn({ err }, 'Invalid Content-Type header');
-    return res.status(400).json(createErrorResponse(400, 'invalid Content-Type'));
+    return res
+      .status(415)
+      .json(createErrorResponse(415, 'Unsupported Content-Type'));
   }
 
   // 2) 不支援的類型 → 415
@@ -37,7 +39,7 @@ module.exports = async (req, res) => {
   // 3) raw body 必須是 Buffer
   if (!Buffer.isBuffer(req.body)) {
     logger.warn({ type }, 'Request body not parsed as Buffer');
-    return res.status(400).json(createErrorResponse(400, 'invalid body'));
+    return res.status(415).json(createErrorResponse(415, 'Unsupported Content-Type'));
   }
 
   // 4) 建 fragment + 存 metadata + 存 data
@@ -49,7 +51,7 @@ module.exports = async (req, res) => {
 
   const fragment = new Fragment({
     ownerId,
-    type: req.get('content-type'), // 保留 charset 等資訊
+    type,
     size: 0,
   });
 
