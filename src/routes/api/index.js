@@ -22,6 +22,7 @@ const rawBody = () =>
 
 router.get('/fragments', require('./get'));
 router.get('/fragments/:id', require('./get-id'));
+router.get('/fragments/:id/info', require('./get-id-info'));
 router.post('/fragments', rawBody(), require('./post'));
 
 module.exports = router;
