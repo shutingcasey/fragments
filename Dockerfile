@@ -1,0 +1,37 @@
+# This Dockerfile is used to build the fragments microservice image
+
+# Use a specific Node.js version
+FROM node:24.13.0
+
+# Metadata
+LABEL maintainer="ShuTing Hsu"
+LABEL description="Fragments node.js microservice"
+
+# We default to use port 8080 in our service
+ENV PORT=8080
+
+# Reduce npm spam when installing within Docker
+# https://docs.npmjs.com/cli/v8/using-npm/config#loglevel
+ENV NPM_CONFIG_LOGLEVEL=warn
+
+# Disable colour when run inside Docker
+# https://docs.npmjs.com/cli/v8/using-npm/config#color
+ENV NPM_CONFIG_COLOR=false
+
+# Use /app as our working directory
+WORKDIR /app
+
+# Copy dependency files
+COPY package*.json ./
+
+# Install node dependencies defined in package-lock.json
+RUN npm install
+
+# Copy src to /app/src/
+COPY ./src ./src
+
+# We run our service on port 8080
+EXPOSE 8080
+
+# Start the container by running our server
+CMD npm start
