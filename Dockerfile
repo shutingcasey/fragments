@@ -33,5 +33,8 @@ COPY ./src ./src
 # We run our service on port 8080
 EXPOSE 8080
 
+# Copy our HTPASSWD file
+COPY ./tests/.htpasswd ./tests/.htpasswd
+
 # Start the container by running our server
 CMD npm start
