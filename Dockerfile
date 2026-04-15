@@ -1,40 +1,39 @@
-# This Dockerfile is used to build the fragments microservice image
+# Builder stage
+FROM node:24.13.0 AS builder
 
-# Use a specific Node.js version
-FROM node:24.13.0
-
-# Metadata
 LABEL maintainer="ShuTing Hsu"
 LABEL description="Fragments node.js microservice"
 
-# We default to use port 8080 in our service
-ENV PORT=8080
-
-# Reduce npm spam when installing within Docker
-# https://docs.npmjs.com/cli/v8/using-npm/config#loglevel
-ENV NPM_CONFIG_LOGLEVEL=warn
-
-# Disable colour when run inside Docker
-# https://docs.npmjs.com/cli/v8/using-npm/config#color
-ENV NPM_CONFIG_COLOR=false
-
-# Use /app as our working directory
 WORKDIR /app
 
-# Copy dependency files
+ENV PORT=8080
+ENV NPM_CONFIG_LOGLEVEL=warn
+ENV NPM_CONFIG_COLOR=false
+
+# Copy dependency files first for better layer caching
 COPY package*.json ./
 
-# Install node dependencies defined in package-lock.json
-RUN npm install
+# Install dependencies in a clean, reproducible way
+RUN npm ci --omit=dev
 
-# Copy src to /app/src/
+# Copy only required application files
 COPY ./src ./src
-
-# We run our service on port 8080
-EXPOSE 8080
-
-# Copy our HTPASSWD file
 COPY ./tests/.htpasswd ./tests/.htpasswd
 
-# Start the container by running our server
-CMD npm start
+# Runtime stage
+FROM node:24.13.0-slim
+
+LABEL maintainer="ShuTing Hsu"
+LABEL description="Fragments node.js microservice"
+
+WORKDIR /app
+
+ENV PORT=8080
+ENV NPM_CONFIG_LOGLEVEL=warn
+ENV NPM_CONFIG_COLOR=false
+
+COPY --from=builder /app /app
+
+EXPOSE 8080
+
+CMD ["npm", "start"]
